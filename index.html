@@ -121,7 +121,6 @@
             <div class="relative shrink-0">
                 <div class="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-2 border-white/10 profile-glow relative z-10 bg-surfaceHighlight flex items-center justify-center">
                     <!-- FOTO COM SCRIPT DE FALLBACK -->
-                    <!-- Tenta carregar perfil.jpeg primeiro. Se falhar, o script no final da página tenta outros nomes -->
                     <img
                         id="profile-img"
                         src="perfil.jpeg"
@@ -149,7 +148,8 @@
                 <div class="relative">
                     <div class="absolute -left-[37px] top-1 w-4 h-4 rounded-full bg-primary border-4 border-background"></div>
                     <span class="text-xs text-primary font-mono mb-1 block">2025 - Presente</span>
-                    <h3 class="text-lg font-semibold text-white">Bacharelado em Inteligência Artificial</h3>
+                    <!-- LINHA ALTERADA: De Bacharelado para Graduando -->
+                    <h3 class="text-lg font-semibold text-white">Graduando em Inteligência Artificial</h3>
                     <p class="text-muted text-sm mb-2">UniEvangélica • Anápolis, GO</p>
                     <p class="text-muted text-sm leading-relaxed">
                         Foco em Design de Soluções, Modelagem de Dados, POO e Estatística.
@@ -221,7 +221,6 @@
                         Plataforma para coletar, analisar e interpretar dados acadêmicos, transformando-os em indicadores estratégicos.
                     </p>
 
-                    <!-- Funcionalidades Detalhadas (Baseado no Win95) -->
                     <ul class="space-y-2 mb-6 text-sm text-muted">
                         <li class="flex items-start gap-2">
                             <i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500 mt-0.5 shrink-0"></i>
@@ -328,24 +327,17 @@
     <script>
         lucide.createIcons();
 
-        // --- SCRIPT INTELIGENTE DE RECUPERAÇÃO DE IMAGEM ---
-        // Tenta carregar a imagem com vários nomes diferentes caso o principal falhe
         function handleImageError(img) {
             const currentSrc = img.src;
-
-            // Lista de tentativas em ordem
             const attempts = [
-                'perfil.jpeg.jpeg', // Erro comum do Windows (dupla extensão)
-                'perfil.jpg',       // Extensão alternativa
+                'perfil.jpeg.jpeg',
+                'perfil.jpg',
                 'perfil.png',
-                'WhatsApp Image 2026-02-18 at 15.04.00.jpeg', // Nome original
-                'https://github.com/eduardo-ambrosio.png'     // Último recurso: Foto do perfil do GitHub
+                'WhatsApp Image 2026-02-18 at 15.04.00.jpeg',
+                'https://github.com/eduardo-ambrosio.png'
             ];
 
-            // Verifica qual foi a tentativa atual e tenta a próxima
             let nextAttempt = null;
-
-            // Lógica simples para tentar sequencialmente
             if (currentSrc.endsWith('perfil.jpeg')) nextAttempt = attempts[0];
             else if (currentSrc.endsWith(attempts[0])) nextAttempt = attempts[1];
             else if (currentSrc.endsWith(attempts[1])) nextAttempt = attempts[2];
@@ -353,10 +345,8 @@
             else if (currentSrc.endsWith(attempts[3])) nextAttempt = attempts[4];
 
             if (nextAttempt) {
-                console.log(`Tentando carregar imagem: ${nextAttempt}`);
                 img.src = nextAttempt;
             } else {
-                // Se tudo falhar, esconde a imagem e mostra o ícone
                 img.style.display = 'none';
                 document.getElementById('fallback-icon').style.display = 'block';
             }
