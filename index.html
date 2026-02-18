@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduardo Ambrósio | Desenvolvedor & IA</title>
+    <meta name="description" content="Portfólio de Eduardo Ambrósio - Desenvolvedor Backend e Estudante de Inteligência Artificial">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Ícones -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        background: '#0a0a0a',
+                        surface: '#171717',
+                        surfaceHighlight: '#262626',
+                        primary: '#3b82f6',
+                        text: '#ededed',
+                        muted: '#a3a3a3'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .profile-glow {
+            box-shadow: 0 0 40px -10px rgba(59, 130, 246, 0.3);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+    </style>
+</head>
+<body class="bg-background text-text font-sans antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 left-0 border-b border-white/5 bg-background/80 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="text-xl font-bold tracking-tight hover:text-primary transition-colors">Eduardo Ambrósio</a>
+
+            <div class="hidden md:flex gap-8 text-sm font-medium text-muted">
+                <a href="#sobre" class="hover:text-white transition-colors">Sobre</a>
+                <a href="#projetos" class="hover:text-white transition-colors">Projetos</a>
+                <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+                <a href="#contato" class="hover:text-white transition-colors">Contato</a>
+            </div>
+
+            <button class="md:hidden text-white" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-white/5 p-4 flex flex-col gap-4">
+            <a href="#sobre" class="text-muted hover:text-white">Sobre</a>
+            <a href="#projetos" class="text-muted hover:text-white">Projetos</a>
+            <a href="#skills" class="text-muted hover:text-white">Skills</a>
+            <a href="#contato" class="text-muted hover:text-white">Contato</a>
+        </div>
+    </nav>
+
+    <main class="max-w-3xl mx-auto px-6 pt-32 pb-20">
+
+        <!-- Hero Section -->
+        <section id="sobre" class="flex flex-col-reverse md:flex-row items-center gap-10 mb-24 animate-fade-in">
+            <div class="flex-1 text-center md:text-left">
+                <div class="inline-block px-3 py-1 mb-4 text-xs font-medium tracking-wide text-primary bg-primary/10 rounded-full border border-primary/20">
+                    Disponível para Projetos
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-3 leading-tight">
+                    Olá, eu sou <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">Eduardo Ambrósio</span>
+                </h1>
+
+                <p class="text-primary font-medium text-lg mb-4">
+                    Desenvolvedor Backend | Python | Inteligência Artificial
+                </p>
+
+                <p class="text-muted text-base leading-relaxed mb-6">
+                    Estudante focado em transformar problemas complexos em soluções eficientes através de código e dados.
+                </p>
+
+                <div class="flex gap-4 justify-center md:justify-start">
+                    <a href="#contato" class="bg-white text-black px-6 py-3 rounded-lg font-semibold hover:bg-gray-200 transition-colors">
+                        Entre em contato
+                    </a>
+                    <a href="#projetos" class="px-6 py-3 rounded-lg font-medium border border-white/10 hover:bg-white/5 transition-colors">
+                        Ver trabalhos
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative shrink-0">
+                <div class="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-2 border-white/10 profile-glow relative z-10 bg-surfaceHighlight flex items-center justify-center">
+                    <!-- FOTO COM SCRIPT DE FALLBACK -->
+                    <!-- Tenta carregar perfil.jpeg primeiro. Se falhar, o script no final da página tenta outros nomes -->
+                    <img
+                        id="profile-img"
+                        src="perfil.jpeg"
+                        alt="Eduardo Ambrósio"
+                        class="w-full h-full object-cover"
+                        onerror="handleImageError(this)"
+                    >
+
+                    <!-- Ícone que aparece apenas se TODAS as tentativas de imagem falharem -->
+                    <div id="fallback-icon" class="hidden text-white/20">
+                        <i data-lucide="user" class="w-20 h-20"></i>
+                    </div>
+                </div>
+                <div class="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-purple-500/20 rounded-full blur-2xl -z-10"></div>
+            </div>
+        </section>
+
+        <!-- Education & Experience -->
+        <section class="mb-24 animate-slide-up" style="animation-delay: 0.1s;">
+            <h2 class="text-2xl font-bold mb-8 flex items-center gap-2">
+                <i data-lucide="graduation-cap" class="w-6 h-6 text-primary"></i> Trajetória
+            </h2>
+
+            <div class="space-y-8 border-l border-white/10 pl-8 relative">
+                <div class="relative">
+                    <div class="absolute -left-[37px] top-1 w-4 h-4 rounded-full bg-primary border-4 border-background"></div>
+                    <span class="text-xs text-primary font-mono mb-1 block">2025 - Presente</span>
+                    <h3 class="text-lg font-semibold text-white">Bacharelado em Inteligência Artificial</h3>
+                    <p class="text-muted text-sm mb-2">UniEvangélica • Anápolis, GO</p>
+                    <p class="text-muted text-sm leading-relaxed">
+                        Foco em Design de Soluções, Modelagem de Dados, POO e Estatística.
+                        Já desenvolvi uma Assistente Acadêmica completa no 1º período.
+                    </p>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute -left-[37px] top-1 w-4 h-4 rounded-full bg-surfaceHighlight border-4 border-background"></div>
+                    <span class="text-xs text-muted font-mono mb-1 block">Certificação</span>
+                    <h3 class="text-lg font-semibold text-white">Scrum Fundamentals</h3>
+                    <p class="text-muted text-sm leading-relaxed">
+                        Certificado em metodologias ágeis para organização e entrega eficiente de projetos de software.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projetos" class="mb-24 animate-slide-up" style="animation-delay: 0.2s;">
+            <h2 class="text-2xl font-bold mb-8 flex items-center gap-2">
+                <i data-lucide="code-2" class="w-6 h-6 text-primary"></i> Projetos
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <!-- Projeto 1: Assistente Acadêmica -->
+                <a href="https://github.com/eduardo-ambrosio/Assistente-Inteligente-Academica" target="_blank" class="group bg-surface hover:bg-surfaceHighlight border border-white/5 hover:border-primary/50 p-6 rounded-2xl transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="external-link" class="w-5 h-5 text-primary"></i>
+                    </div>
+
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-blue-500/10 rounded-lg text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                            <i data-lucide="bot"></i>
+                        </div>
+                        <span class="text-xs font-medium bg-green-500/10 text-green-400 px-2 py-1 rounded">Concluído v1.0</span>
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Assistente Acadêmica</h3>
+                    <p class="text-muted text-sm mb-4 leading-relaxed">
+                        Sistema que centraliza informações cruciais para o estudante: calendário de provas, horários e tira-dúvidas (FAQ).
+                    </p>
+
+                    <div class="flex gap-2 flex-wrap text-xs font-mono text-muted mb-4">
+                        <span class="px-2 py-1 bg-white/5 rounded">Python</span>
+                        <span class="px-2 py-1 bg-white/5 rounded">Backend</span>
+                        <span class="px-2 py-1 bg-white/5 rounded">Lógica</span>
+                    </div>
+
+                    <div class="text-xs text-primary font-medium flex items-center gap-1">
+                        Ver Repositório <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                    </div>
+                </a>
+
+                <!-- Projeto 2: SIMPA -->
+                <div class="group bg-surface hover:bg-surfaceHighlight border border-white/5 hover:border-white/10 p-6 rounded-2xl transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-purple-500/10 rounded-lg text-purple-400">
+                            <i data-lucide="bar-chart-3"></i>
+                        </div>
+                        <span class="text-xs font-medium bg-yellow-500/10 text-yellow-400 px-2 py-1 rounded">Em Desenvolvimento</span>
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">SIMPA</h3>
+                    <p class="text-xs text-muted mb-3 font-mono">Sistema Inteligente de Monitoramento e Predição Acadêmica</p>
+
+                    <p class="text-muted text-sm mb-4 leading-relaxed">
+                        Plataforma para coletar, analisar e interpretar dados acadêmicos, transformando-os em indicadores estratégicos.
+                    </p>
+
+                    <!-- Funcionalidades Detalhadas (Baseado no Win95) -->
+                    <ul class="space-y-2 mb-6 text-sm text-muted">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500 mt-0.5 shrink-0"></i>
+                            <span>Análise preditiva de risco de evasão</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500 mt-0.5 shrink-0"></i>
+                            <span>Monitoramento de desempenho e frequência</span>
+                        </li>
+                         <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500 mt-0.5 shrink-0"></i>
+                            <span>Dashboards interpretáveis</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500 mt-0.5 shrink-0"></i>
+                            <span>API Segura (Privacidade de Dados)</span>
+                        </li>
+                    </ul>
+
+                    <div class="flex gap-2 flex-wrap text-xs font-mono text-muted border-t border-white/5 pt-4">
+                        <span class="px-2 py-1 bg-white/5 rounded">Python POO</span>
+                        <span class="px-2 py-1 bg-white/5 rounded">Estatística</span>
+                        <span class="px-2 py-1 bg-white/5 rounded">Álgebra Linear</span>
+                        <span class="px-2 py-1 bg-white/5 rounded">Segurança</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="mb-24 animate-slide-up" style="animation-delay: 0.3s;">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <i data-lucide="cpu" class="w-6 h-6 text-primary"></i> Stack & Habilidades
+            </h2>
+
+            <div class="bg-surface border border-white/5 rounded-2xl p-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-4">
+                    <div class="flex flex-col items-center gap-2">
+                        <i data-lucide="file-code-2" class="w-8 h-8 text-white/80"></i>
+                        <span class="font-medium text-sm">Python</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <i data-lucide="git-branch" class="w-8 h-8 text-white/80"></i>
+                        <span class="font-medium text-sm">Git & GitHub</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <i data-lucide="trello" class="w-8 h-8 text-white/80"></i>
+                        <span class="font-medium text-sm">Scrum</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <i data-lucide="database" class="w-8 h-8 text-white/80"></i>
+                        <span class="font-medium text-sm">Dados</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <i data-lucide="terminal" class="w-8 h-8 text-white/80"></i>
+                        <span class="font-medium text-sm">Lógica</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <i data-lucide="box" class="w-8 h-8 text-white/80"></i>
+                        <span class="font-medium text-sm">POO</span>
+                    </div>
+                     <div class="flex flex-col items-center gap-2">
+                        <i data-lucide="languages" class="w-8 h-8 text-white/80"></i>
+                        <span class="font-medium text-sm">Inglês B2</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <i data-lucide="code" class="w-8 h-8 text-white/80"></i>
+                        <span class="font-medium text-sm">VS Code</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contato" class="border-t border-white/10 pt-16 pb-8 text-center animate-slide-up" style="animation-delay: 0.4s;">
+            <h2 class="text-3xl font-bold mb-6">Vamos trabalhar juntos?</h2>
+            <p class="text-muted mb-8 max-w-md mx-auto">
+                Estou sempre aberto a novas oportunidades e desafios na área de tecnologia e dados.
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-12">
+                <a href="mailto:eduardoambrosio444@gmail.com" class="flex items-center gap-2 bg-white text-black px-6 py-3 rounded-full font-medium hover:scale-105 transition-transform">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    eduardoambrosio444@gmail.com
+                </a>
+                <a href="https://www.linkedin.com/in/eduardo-ambrósio-175555385" target="_blank" class="flex items-center gap-2 bg-surface hover:bg-surfaceHighlight border border-white/10 px-6 py-3 rounded-full font-medium transition-colors">
+                    <i data-lucide="linkedin" class="w-4 h-4 text-blue-400"></i>
+                    LinkedIn
+                </a>
+                <a href="https://github.com/eduardo-ambrosio" target="_blank" class="flex items-center gap-2 bg-surface hover:bg-surfaceHighlight border border-white/10 px-6 py-3 rounded-full font-medium transition-colors">
+                    <i data-lucide="github" class="w-4 h-4 text-white"></i>
+                    GitHub
+                </a>
+            </div>
+
+            <p class="text-muted text-xs">
+                © 2026 Eduardo Ambrósio. Desenvolvido com foco em performance e design.
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // --- SCRIPT INTELIGENTE DE RECUPERAÇÃO DE IMAGEM ---
+        // Tenta carregar a imagem com vários nomes diferentes caso o principal falhe
+        function handleImageError(img) {
+            const currentSrc = img.src;
+
+            // Lista de tentativas em ordem
+            const attempts = [
+                'perfil.jpeg.jpeg', // Erro comum do Windows (dupla extensão)
+                'perfil.jpg',       // Extensão alternativa
+                'perfil.png',
+                'WhatsApp Image 2026-02-18 at 15.04.00.jpeg', // Nome original
+                'https://github.com/eduardo-ambrosio.png'     // Último recurso: Foto do perfil do GitHub
+            ];
+
+            // Verifica qual foi a tentativa atual e tenta a próxima
+            let nextAttempt = null;
+
+            // Lógica simples para tentar sequencialmente
+            if (currentSrc.endsWith('perfil.jpeg')) nextAttempt = attempts[0];
+            else if (currentSrc.endsWith(attempts[0])) nextAttempt = attempts[1];
+            else if (currentSrc.endsWith(attempts[1])) nextAttempt = attempts[2];
+            else if (currentSrc.endsWith(attempts[2])) nextAttempt = attempts[3];
+            else if (currentSrc.endsWith(attempts[3])) nextAttempt = attempts[4];
+
+            if (nextAttempt) {
+                console.log(`Tentando carregar imagem: ${nextAttempt}`);
+                img.src = nextAttempt;
+            } else {
+                // Se tudo falhar, esconde a imagem e mostra o ícone
+                img.style.display = 'none';
+                document.getElementById('fallback-icon').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
